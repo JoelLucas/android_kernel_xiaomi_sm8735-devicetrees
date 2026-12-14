@@ -1356,7 +1356,13 @@
 	};
 
 	qcom,sps {
-		compatible = "qcom,msm-sps-4k";
+		/*
+		 * On 6.12, qcom,msm-sps-4k uses pipe registers at 0xc000. The tuna
+		 * BAMs keep them at 0x13000 (the 6.6 msm-sps-4k layout), which 6.12
+		 * calls msm-sps-v1_7-4k. With the wrong layout, pipe accesses hit
+		 * XPU-protected registers and cause a synchronous external abort.
+		 */
+		compatible = "qcom,msm-sps-v1_7-4k";
 		qcom,pipe-attr-ee;
 	};
 
