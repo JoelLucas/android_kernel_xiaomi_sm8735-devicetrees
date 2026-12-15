@@ -293,6 +293,7 @@
 &qupv3_se4_spi {
 	status = "ok";
 	qcom,rt;
+	spi-max-frequency = <100000000>;
 	pinctrl-0 = <&mi_ts_spi_mosi_active>, <&mi_ts_spi_miso_active>,
 				<&mi_ts_spi_clk_active>;
 	pinctrl-1 = <&mi_ts_spi_sleep>, <&mi_ts_clk_sleep>;
@@ -302,7 +303,7 @@
 		compatible = "novatek,NVT-ts-spi";
 		reg = <0>; //Same as CS ID
 		status = "ok";
-		spi-max-frequency = <19200000>;	//4800000,9600000,15000000,19200000
+		spi-max-frequency = <48000000>;	//4800000,9600000,15000000,19200000,48000000
 		
 		novatek,irq-gpio = <&tlmm 78 0x2008>;
 		//novatek,reset-gpio = <&tlmm 14 0x00>;
